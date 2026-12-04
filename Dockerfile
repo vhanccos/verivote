@@ -2,14 +2,15 @@
 FROM node:22-alpine AS frontend-builder
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json* ./
-RUN npm install --no-audit --no-fund
+RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-# Stage 2: Build Rust backend
-FROM rust:1.85-slim AS backend-builder
+# Stage 2: Build Rust backend (latest stable Rust on Bookworm to match Cargo.lock v4 & glibc)
+FROM rust:slim-bookworm AS backend-builder
 WORKDIR /app
 RUN apt-get update && apt-get install -y pkg-config build-essential && rm -rf /var/lib/apt/lists/*
+ENV CARGO_BUILD_JOBS=2
 COPY Cargo.toml Cargo.lock* ./
 COPY crates/ ./crates/
 RUN cargo build --release --bin verivote-server
