@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote.architecture.json",
+    "sha256": "e9e6df58900abb3e45dcd208cfaf3e5e42fb5d6318e0e2f76c99a7984bd75d77",
+    "bytes": 5100
+  },
+  "artifact": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+    "sha256": "d80e59b745d5ebc428f801aa0aef7fb62ff10774cfd68aca2229cc35261df98f",
+    "bytes": 952999
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/evidence-path-conflict",
+      "severity": "error",
+      "message": "browser-check will not replace the existing unowned evidence path \"/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json\".",
+      "subject": {
+        "artifact": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "evidencePath": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json"
+      },
+      "evidence": {
+        "reason": {
+          "code": "ownership-artifact-mismatch"
+        }
+      },
+      "supportedFixes": [
+        "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.finalize.json",
+    "summaryReceipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T22:43:54.940Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4038,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

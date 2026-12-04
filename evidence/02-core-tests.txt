@@ -1,0 +1,25 @@
+   Compiling verivote-server v0.1.0 (/home/vlad/tmp/tais/recu/crates/verivote-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.41s
+     Running unittests src/lib.rs (/tmp/verivote-target/debug/deps/verivote_core-199ad35e2e039376)
+
+running 2 tests
+test tests::test_strict_lifecycle_and_refusals ... ok
+test tests::test_pdd_invariants_and_unique_vote ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/verivote-target/debug/deps/verivote_server-a195953bd7b8b3f7)
+
+running 3 tests
+test tests::test_jwt_auth_trusted_boundary ... ok
+test tests::test_merkle_tree_inclusion_and_tamper_detection ... ok
+test tests::test_end_to_end_sqlite_vote_and_double_vote_rejection ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+   Doc-tests verivote_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

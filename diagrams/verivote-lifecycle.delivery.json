@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b390ddcc-215e-4e2a-ad85-92914a1953eb",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/home/vlad/tmp/tais/recu/diagrams/verivote.lifecycle.json",
+  "output": "/home/vlad/tmp/tais/recu/diagrams/verivote-lifecycle.html",
+  "specification": {
+    "sha256": "f17ab575c7a18589ecf4f978e22a82229c8e50ff893fdbaf4c4f5a94153f1e8a",
+    "bytes": 3616
+  },
+  "artifact": {
+    "sha256": "8a5e5ef6f4a659265bea63b16b5ca5c27e7c0e9e294173df5f73c4ef052d98f6",
+    "bytes": 942103
+  }
+}

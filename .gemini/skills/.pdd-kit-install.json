@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "package": "pdd-toolkit",
+  "version": "0.40.0",
+  "provider": "gemini",
+  "scope": "project",
+  "skills": [
+    "pdd-map",
+    "pdd-ideate",
+    "pdd-verify"
+  ],
+  "installedAt": "2026-12-03T22:16:30.494Z",
+  "updatedAt": "2026-12-03T22:16:30.494Z",
+  "orchestrate": "on"
+}

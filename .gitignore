@@ -1,0 +1,10 @@
+.env
+target/
+.tools/
+.external-skills/
+frontend/node_modules/
+frontend/dist/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store

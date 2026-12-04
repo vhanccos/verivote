@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Ciclo Electoral Verificado en Verus (FSM + Guardas Z3)",
+    "locale": "es",
+    "output": "diagrams/verivote-lifecycle.html",
+    "parentHref": "verivote-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["draft", "registration", "voting", "tallied", "audited"],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Draft",
+      "sublabel": "total_ballots = 0",
+      "tag": "inicial",
+      "step": "01",
+      "explanation": "Creada por Admin mediante new_election(). Garantiza inv() desde el estado inicial con 0 boletas."
+    },
+    {
+      "id": "registration",
+      "type": "waiting",
+      "label": "Registration",
+      "sublabel": "padrón abierto",
+      "tag": "empadronar",
+      "step": "02",
+      "explanation": "Solo Admin puede registrar electores mediante register_voter(). Votos rechazados con WrongPhase."
+    },
+    {
+      "id": "voting",
+      "type": "active",
+      "label": "Voting",
+      "sublabel": "1 voto / persona",
+      "tag": "crítico",
+      "step": "03",
+      "explanation": "Única fase donde cast_vote_verified() acepta boletas si y solo si el elector está empadronado y !has_voted."
+    },
+    {
+      "id": "tallied",
+      "type": "decision",
+      "label": "Tallied",
+      "sublabel": "urna cerrada",
+      "tag": "escrutinio",
+      "step": "04",
+      "explanation": "Urna sellada. Mantiene conservación exacta: total_ballots == sum(candidatos) + blank_votes."
+    },
+    {
+      "id": "audited",
+      "type": "success",
+      "label": "Audited",
+      "sublabel": "estado terminal",
+      "tag": "sellado",
+      "step": "05",
+      "explanation": "Estado terminal irreversible. advance_phase() rechaza cualquier transición posterior con Err(WrongPhase)."
+    },
+    {
+      "id": "err_dup",
+      "type": "failure",
+      "label": "AlreadyVoted",
+      "sublabel": "409 Conflict",
+      "tag": "rechazo",
+      "explanation": "Rechazo formal si has_voted == true. Postcondición Verus: *final(el) == *old(el) (estado intacto)."
+    },
+    {
+      "id": "err_phase",
+      "type": "failure",
+      "label": "WrongPhase",
+      "sublabel": "mutación bloqueada",
+      "tag": "rechazo",
+      "explanation": "Rechaza votos fuera de Voting o retrocesos de fase (M2 y M4 rechazados por Z3)."
+    }
+  ],
+  "transitions": [
+    { "id": "t-draft-reg", "from": "draft", "to": "registration", "label": "abrir padrón" },
+    { "id": "t-reg-vote", "from": "registration", "to": "voting", "label": "abrir urna", "variant": "emphasis" },
+    { "id": "t-vote-tallied", "from": "voting", "to": "tallied", "label": "cerrar urna", "variant": "emphasis" },
+    { "id": "t-tallied-aud", "from": "tallied", "to": "audited", "label": "sellar" },
+    { "id": "t-vote-dup", "from": "voting", "to": "err_dup", "label": "has_voted == true", "variant": "security" },
+    { "id": "t-reg-err", "from": "registration", "to": "err_phase", "label": "cast_vote()", "variant": "dashed" },
+    { "id": "t-aud-err", "from": "audited", "to": "err_phase", "label": "retroceso", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Flujo Estricto Verificado",
+      "items": [
+        "spec_next_phase() prohíbe saltos o retrocesos",
+        "Mutante M4 (Audited -> Draft) rechazado por Z3"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Rechazos con Estado Inmutable",
+      "items": [
+        "res is Err ==> (*final(el) == *old(el))",
+        "Mutantes M1 y M2 rechazados determinísticamente"
+      ]
+    }
+  ]
+}

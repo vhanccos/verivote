@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote.lifecycle.json",
+    "sha256": "f17ab575c7a18589ecf4f978e22a82229c8e50ff893fdbaf4c4f5a94153f1e8a",
+    "bytes": 3616
+  },
+  "artifact": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote-lifecycle.html",
+    "sha256": "8a5e5ef6f4a659265bea63b16b5ca5c27e7c0e9e294173df5f73c4ef052d98f6",
+    "bytes": 942103
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-lifecycle.finalize.json",
+    "summaryReceipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-lifecycle.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T22:43:54.940Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8083,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "t-vote-dup",
+            "from": "voting",
+            "to": "err_dup",
+            "label": "has_voted == true",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "t-reg-err",
+            "from": "registration",
+            "to": "err_phase",
+            "label": "cast_vote()",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            587.5,
+            126
+          ]
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

@@ -1,0 +1,7 @@
+scenarioKinds:
+  - id: primary
+    name: Primary Flow
+    description: Core expected behavior verified formally in Verus or empirically via integration tests.
+  - id: edge
+    name: Edge & Refusal
+    description: Boundary rejections, double-vote prevention, and invalid state transition refusals.

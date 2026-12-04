@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote.architecture.json",
+    "sha256": "e9e6df58900abb3e45dcd208cfaf3e5e42fb5d6318e0e2f76c99a7984bd75d77",
+    "bytes": 5100
+  },
+  "artifact": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+    "sha256": "d80e59b745d5ebc428f801aa0aef7fb62ff10774cfd68aca2229cc35261df98f",
+    "bytes": 952999
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/vlad/tmp/tais/recu/diagrams/review-2/verivote-architecture.finalize.json",
+    "summaryReceipt": "/home/vlad/tmp/tais/recu/diagrams/review-2/verivote-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/vlad/tmp/tais/recu/diagrams/review-2/verivote-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T22:43:54.940Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 13739,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

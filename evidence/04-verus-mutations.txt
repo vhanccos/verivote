@@ -1,0 +1,96 @@
+=== M1_allow_double_vote (exit=1) ===
+verification results:: 8 verified, 1 errors
+error: postcondition not satisfied
+   --> /tmp/tmp8dau7rfw.rs:158:9
+    |
+158 | /         (
+159 | |             old(el).phase == Phase::Voting
+160 | |             && is_registered
+161 | |             && !has_voted
+162 | |             && (old(el).voted_count < old(el).registered_count)
+163 | |             && VerifiedElection::spec_choice_valid(choice, old(el).nu...
+164 | |         ) <==> (res is Ok),
+    | |__________________________^ failed this postcondition
+...
+213 |       Ok(())
+    |       ------ at the end of the function body
+
+error: aborting due to 1 previous error
+
+=== M2_allow_vote_in_draft (exit=1) ===
+verification results:: 8 verified, 1 errors
+error: postcondition not satisfied
+   --> /tmp/tmpxshb6m50.rs:158:9
+    |
+158 | /         (
+159 | |             old(el).phase == Phase::Voting
+160 | |             && is_registered
+161 | |             && !has_voted
+162 | |             && (old(el).voted_count < old(el).registered_count)
+163 | |             && VerifiedElection::spec_choice_valid(choice, old(el).nu...
+164 | |         ) <==> (res is Ok),
+    | |__________________________^ failed this postcondition
+...
+213 |       Ok(())
+    |       ------ at the end of the function body
+
+error: aborting due to 1 previous error
+
+=== M3_break_ballot_conservation (exit=1) ===
+verification results:: 8 verified, 1 errors
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> /tmp/tmp_iidon3w.rs:148:1
+    |
+148 | / pub fn cast_vote_verified(
+149 | |     el: &mut VerifiedElection,
+150 | |     is_registered: bool,
+151 | |     has_voted: bool,
+152 | |     choice: Choice,
+153 | | ) -> (res: Result<(), BallotError>)
+    | |__________________________________^
+
+error: postcondition not satisfied
+   --> /tmp/tmp_iidon3w.rs:157:9
+    |
+157 |         final(el).inv(),
+    |         ^^^^^^^^^^^^^^^ failed this postcondition
+...
+213 |     Ok(())
+    |     ------ at the end of the function body
+
+error: possible arithmetic underflow/overflow
+   --> /tmp/tmp_iidon3w.rs:189:30
+    |
+189 |             el.blank_votes = el.blank_votes + 2;
+    |                              ^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+=== M4_allow_phase_rollback (exit=1) ===
+verification results:: 8 verified, 1 errors
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> /tmp/tmprjkgdm0a.rs:122:1
+    |
+122 | pub fn advance_phase(el: &mut VerifiedElection) -> (res: Result<Phase, BallotError>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: postcondition not satisfied
+   --> /tmp/tmprjkgdm0a.rs:127:9
+    |
+127 |         VerifiedElection::spec_next_phase(old(el).phase) is Some <==> res is Ok,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+139 |     Ok(next)
+    |     -------- at the end of the function body
+
+error: postcondition not satisfied
+   --> /tmp/tmprjkgdm0a.rs:128:9
+    |
+128 |         res matches Ok(next) ==> (Some(next) == VerifiedElection::spec_next_phase(old(el).phase) && final(el).phase == next),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+139 |     Ok(next)
+    |     -------- at the end of the function body
+
+error: aborting due to 2 previous errors
+

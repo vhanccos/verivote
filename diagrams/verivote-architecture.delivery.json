@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d6c85597-10db-4a42-abd7-b48ac2f20b43",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/vlad/tmp/tais/recu/diagrams/verivote.architecture.json",
+  "output": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+  "specification": {
+    "sha256": "e9e6df58900abb3e45dcd208cfaf3e5e42fb5d6318e0e2f76c99a7984bd75d77",
+    "bytes": 5100
+  },
+  "artifact": {
+    "sha256": "d80e59b745d5ebc428f801aa0aef7fb62ff10774cfd68aca2229cc35261df98f",
+    "bytes": 952999
+  }
+}

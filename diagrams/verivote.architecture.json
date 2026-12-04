@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura VeriVote — Núcleo Verus y Frontera de Confianza",
+    "locale": "es",
+    "output": "diagrams/verivote-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "actors",
+      "type": "external",
+      "label": "Elector / Auditor / Admin",
+      "sublabel": "Rutas separadas por rol",
+      "explanation": "Actores definidos en product-model/entities/: Elector (/elector/login), Auditor (/auditor/login) y Autoridad Electoral (/admin/login)."
+    },
+    {
+      "id": "portal",
+      "type": "frontend",
+      "label": "Portal React Multi-Rol",
+      "sublabel": "SPA :5173 (WCAG AA)",
+      "tag": "UI/UX Pro Max",
+      "explanation": "Interfaz de producción con acceso separado por rol, cédula electoral, verificador Merkle y consola de autoridad."
+    },
+    {
+      "id": "oidc",
+      "type": "security",
+      "label": "Proveedor OIDC / JWT",
+      "sublabel": "HS256 Bearer Auth",
+      "tag": "TCB Empírico",
+      "explanation": "Emite y verifica tokens JWT HS256 para separar la autenticación del padrón del conteo anónimo de boletas."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API REST & SSE",
+      "sublabel": "Rust Axum :3001",
+      "explanation": "Orquesta peticiones HTTP, valida tokens Bearer, ejecuta transacciones ACID y transmite eventos en vivo mediante SSE."
+    },
+    {
+      "id": "merkle",
+      "type": "backend",
+      "label": "Audit Ledger & Merkle",
+      "sublabel": "SHA-256 Hash-Chain",
+      "explanation": "Calcula la raíz Merkle binaria tras cada voto y genera pruebas logarítmicas de inclusión verificables."
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite ACID",
+      "sublabel": "sqlx Pool :verivote.db",
+      "explanation": "Almacenamiento transaccional persistente para elecciones, candidatos, padrón electoral y bloques del ledger."
+    },
+    {
+      "id": "verus_fsm",
+      "type": "security",
+      "label": "FSM Ciclo Electoral",
+      "sublabel": "Draft → Audited (Verus)",
+      "tag": "Ver FSM ↗",
+      "href": "verivote-lifecycle.html",
+      "explanation": "Máquina de estados demostrada en Verus (advance_phase). Haz clic para abrir el diagrama interactivo completo de la FSM."
+    },
+    {
+      "id": "verus_vote",
+      "type": "security",
+      "label": "cast_vote_verified()",
+      "sublabel": "1 votante = 1 voto (Z3)",
+      "tag": "Prueba <==>",
+      "explanation": "Contrato bicondicional probado para toda entrada: solo acepta votos en Voting, empadronados y !has_voted; errores dejan estado intacto."
+    },
+    {
+      "id": "verus_inv",
+      "type": "security",
+      "label": "Invariante inv()",
+      "sublabel": "Conservación de Boletas",
+      "tag": "4/4 Mutantes",
+      "explanation": "Garantiza total_ballots == sum(candidatos) + blank == voted_count <= registered_count. Rechazó 4/4 mutantes."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Frontera de Confianza (TCB — Tests Empíricos)",
+      "wraps": ["portal", "oidc", "api", "merkle", "sqlite"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Núcleo Verificado Formalmente (Verus 0.2026 + Z3 — 9 verified, 0 errors)",
+      "wraps": ["verus_fsm", "verus_vote", "verus_inv"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "actors-portal",
+      "from": "actors",
+      "to": "portal",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "portal-api",
+      "from": "portal",
+      "to": "api",
+      "label": "REST / SSE",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-oidc",
+      "from": "api",
+      "to": "oidc",
+      "label": "verify JWT",
+      "variant": "security"
+    },
+    {
+      "id": "api-merkle",
+      "from": "api",
+      "to": "merkle",
+      "label": "append hash"
+    },
+    {
+      "id": "api-sqlite",
+      "from": "api",
+      "to": "sqlite",
+      "label": "SQL TX"
+    },
+    {
+      "id": "api-fsm",
+      "from": "api",
+      "to": "verus_fsm",
+      "label": "advance_phase()",
+      "variant": "security"
+    },
+    {
+      "id": "api-vote",
+      "from": "api",
+      "to": "verus_vote",
+      "label": "cast_vote()",
+      "variant": "security"
+    },
+    {
+      "id": "vote-inv",
+      "from": "verus_vote",
+      "to": "verus_inv",
+      "label": "ensures inv()",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Núcleo Verus + Z3 (Drilldown en FSM)",
+      "items": [
+        "9 funciones demostradas, 0 errores en Z3 4.16.0",
+        "4 mutantes de especificación rechazados (M1..M4)",
+        "Haz clic en 'FSM Ciclo Electoral' para explorar estados"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Frontera de Confianza (TCB)",
+      "items": [
+        "JWT HS256 desacopla identidad y boleta",
+        "Transacciones ACID en SQLite vía sqlx",
+        "Árbol de Merkle SHA-256 + streaming SSE"
+      ]
+    }
+  ]
+}

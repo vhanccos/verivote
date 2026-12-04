@@ -1,0 +1,26 @@
+# Stage 1: Build React frontend
+FROM node:22-alpine AS frontend-builder
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json* ./
+RUN npm install --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build
+
+# Stage 2: Build Rust backend
+FROM rust:1.85-slim AS backend-builder
+WORKDIR /app
+RUN apt-get update && apt-get install -y pkg-config build-essential && rm -rf /var/lib/apt/lists/*
+COPY Cargo.toml Cargo.lock* ./
+COPY crates/ ./crates/
+RUN cargo build --release --bin verivote-server
+
+# Stage 3: Minimal runtime
+FROM debian:bookworm-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=backend-builder /app/target/release/verivote-server /app/verivote-server
+COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist
+
+ENV PORT=7860
+EXPOSE 7860
+CMD ["/app/verivote-server"]

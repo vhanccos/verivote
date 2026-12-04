@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-03T23:33:39.771Z",
+  "specification": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote.architecture.json",
+    "sha256": "e9e6df58900abb3e45dcd208cfaf3e5e42fb5d6318e0e2f76c99a7984bd75d77",
+    "bytes": 5100
+  },
+  "artifact": {
+    "path": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+    "sha256": "d80e59b745d5ebc428f801aa0aef7fb62ff10774cfd68aca2229cc35261df98f",
+    "bytes": 952999
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node",
+        "/home/vlad/tmp/tais/recu/.external-skills/archify/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/vlad/tmp/tais/recu/diagrams/verivote.architecture.json",
+        "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "e9e6df58900abb3e45dcd208cfaf3e5e42fb5d6318e0e2f76c99a7984bd75d77",
+          "bytes": 5100
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 3254,
+      "command": [
+        "/usr/bin/node",
+        "/home/vlad/tmp/tais/recu/.external-skills/archify/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/vlad/tmp/tais/recu/diagrams/verivote.architecture.json",
+        "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "2c9a4c33-7a8b-46fc-b43d-34dbcbec7f8a",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/vlad/tmp/tais/recu/diagrams/verivote.architecture.json",
+        "output": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "specification": {
+          "sha256": "e9e6df58900abb3e45dcd208cfaf3e5e42fb5d6318e0e2f76c99a7984bd75d77",
+          "bytes": 5100
+        },
+        "artifact": {
+          "sha256": "d80e59b745d5ebc428f801aa0aef7fb62ff10774cfd68aca2229cc35261df98f",
+          "bytes": 952999
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 502,
+      "command": [
+        "/usr/bin/node",
+        "/home/vlad/tmp/tais/recu/.external-skills/archify/archify/bin/archify.mjs",
+        "check",
+        "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "artifact": {
+          "sha256": "d80e59b745d5ebc428f801aa0aef7fb62ff10774cfd68aca2229cc35261df98f",
+          "bytes": 952999
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 12.6,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 9,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 24,
+            "minInteriorSegmentPx": 142,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "verus_inv"
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 9,
+            "semanticTextCount": 28
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "2c9a4c33-7a8b-46fc-b43d-34dbcbec7f8a"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 50,
+      "command": [
+        "/usr/bin/node",
+        "/home/vlad/tmp/tais/recu/.external-skills/archify/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "2c9a4c33-7a8b-46fc-b43d-34dbcbec7f8a",
+        "artifact": {
+          "path": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+          "sha256": "d80e59b745d5ebc428f801aa0aef7fb62ff10774cfd68aca2229cc35261df98f",
+          "bytes": 952999
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "not-checked",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/evidence-path-conflict",
+            "severity": "error",
+            "message": "browser-check will not replace the existing unowned evidence path \"/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json\".",
+            "subject": {
+              "artifact": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+              "evidencePath": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json"
+            },
+            "evidence": {
+              "reason": {
+                "code": "ownership-artifact-mismatch"
+              }
+            },
+            "supportedFixes": [
+              "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "verivote-architecture.browser-check.json",
+          "files": []
+        },
+        "error": "browser-check will not replace the existing unowned evidence path \"/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json\"."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/evidence-path-conflict",
+      "severity": "error",
+      "message": "browser-check will not replace the existing unowned evidence path \"/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json\".",
+      "subject": {
+        "artifact": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.html",
+        "evidencePath": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json"
+      },
+      "evidence": {
+        "reason": {
+          "code": "ownership-artifact-mismatch"
+        }
+      },
+      "supportedFixes": [
+        "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.finalize.json",
+    "summaryReceipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/vlad/tmp/tais/recu/diagrams/verivote-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-03T23:33:43.809Z",
+  "durationMs": 4038,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T22:43:54.940Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}
