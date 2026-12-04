@@ -1,8 +1,0 @@
-objetivo final:
-se redactara con typst un informe de altisima calidad claro y conciso, pero no por eso dejar de lado alguna explicacion necesaria, sobre proceso del desarrollo de un producto con pdd. se deben usar referencias ieee que deben ser citadas
-al final para mejorar la calidad del informe usaremos https://github.com/tt-a1i/archify y https://github.com/cathrynlavery/diagram-design
-ademas luego haras un guion claro y conciso de exposicion del producto, en el que primero se explique la problematica abordada, luego el diagrama interactivo general de la app con archify (opcional ,aunque seria bueno, ya que tal vez no alcance tiempo) y luego la app en si misma
-
-refs:
-pdd microsoft
-https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/
